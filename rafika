@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAFIKA PUTRI 11 RPL 1</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d9c8f0, #f3e9ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 400px;
+    }
+    .form-container h1 {
+      text-align: center;
+      color: #5a3c8c;
+      margin-bottom: 20px;
+    }
+    .form-container input,
+    .form-container select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #d5bfff;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .form-container input:focus,
+    .form-container select:focus {
+      border-color: #a17ff5;
+      box-shadow: 0 0 8px rgba(161,127,245,0.5);
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #a17ff5, #d3b8ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .form-container button:hover {
+      transform: scale(1.05);
+    }
+    #output {
+      text-align: center;
+      margin-top: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>BIODATA RAFIKA PUTRI</h1>
+    <form id="formSiswa">
+      <input type="text" id="nama" placeholder="Contoh: Rafika Putri" required>
+      <input type="number" id="usia" placeholder="Misal: 17" required>
+      <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required>
+
+      <label>Hobi Rafika</label>
+      <select id="hobi" required>
+        <option value="">-- Pilih --</option>
+        <option value="dance">Dance</option>
+        <option value="menggambar">Menggambar</option>
+        <option value="memasak">Memasak</option>
+      </select><br><br>
+
+  <var>alamat rumah</var>
+<textarea id="alamat" rows="3" placeholder="Contoh: Jl. Melati No. 10, Bandung" required></textarea><br><br>
+      
+      <label>Tanggal Lahir</label>
+      <input type="date" id="tgl_lahir" required><br><br>
+      
+      <input type="email" id="email" placeholder="Alamat email" required><br><br>
+    
+      <label>Waktu</label>
+      <input type="time" id="waktu" required><br><br>
+   
+      <label>
+        <input type="checkbox" id="checkbox" required> Setuju untuk dilihat
+      </label><br><br>
+
+      <button type="submit">Daftar Sekarang</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("formSiswa");
+    const hasil = document.getElementById("output");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value;
+      const usia = document.getElementById("usia").value;
+      const telepon = document.getElementById("telepon").value;
+      const hobi = document.getElementById("hobi").value;
+      const alamat = document.getElementById("alamat").value;
+      const tgl_lahir = document.getElementById("tgl_lahir").value;
+      const email = document.getElementById("email").value;
+      const waktu = document.getElementById("waktu").value;
+      const checkbox = document.getElementById("checkbox").checked ? "Ya" : "Tidak";
+
+      hasil.innerHTML = `
+        <h2>✅ DATA PENDAFTAR</h2>
+        <p><b>Nama:</b> ${nama}</p>
+        <p><b>Usia:</b> ${usia} tahun</p>
+        <p><b>No. Telepon:</b> ${telepon}</p>
+        <p><b>Hobi:</b> ${hobi}</p>
+        <p><b>Alamat:</b> ${alamat}</p>
+        <p><b>Tanggal Lahir:</b> ${tgl_lahir}</p>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>Waktu:</b> ${waktu}</p>
+        <p><b>Setuju:</b> ${checkbox}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
